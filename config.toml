@@ -1,0 +1,36 @@
+# Konfigurace dávkového skeneru. Časté hodnoty lze přepsat přes CLI argumenty.
+
+[scanner]
+device = ""              # prázdné = autodetekce přes `scanimage -L`
+mode = "Color"
+resolution = 600         # DPI
+source = "Flatbed"
+
+[paths]
+raw_dir = "raw"          # sem se ukládají syrové TIFF skeny
+output_dir = "output"    # sem se ukládají ořezané JPEG fotky
+
+[output]
+format = "png"           # "png" | "jpeg" | "tiff"; png/tiff bezztrátové (pro další zpracování)
+jpeg_quality = 98        # jen pro format="jpeg"
+png_compress = 6         # úroveň komprese PNG 0–9 (vždy bezztrátové)
+prefix = "IMG_"
+digits = 4
+
+[detect]
+# Detekce: pozadí = tmavé A hladké zároveň; fotky se hledají XY-cutem (dělení
+# plochy v místech čistých mezer pozadí). Viz CLAUDE.md.
+std_window = 25          # okno pro lokální směrodatnou odchylku (px)
+std_thresh = 15.0        # práh std: pod = hladké, nad = textura
+dark_tol = 40.0          # pozadí = jas pod (úroveň pozadí + dark_tol) A hladké
+open_kernel = 15         # despeckle – odstraní izolovaný šum/tečky pozadí (px)
+gap_thresh = 0.99        # mezera mezi fotkami = řádek/sloupec z ≥99 % pozadí
+min_gap = 40             # minimální tloušťka mezery, aby se v ní řezalo (px)
+min_split_dim = 500      # menší regiony už se dál nedělí (px)
+edge_bg = 0.9            # při těsném ořezu se krajní linie z ≥90 % pozadí odřízne
+min_area_cm2 = 9.0       # ignoruj plochy menší než ~3×3 cm (šum, prach)
+trim_border = true       # doříznout okraj tvořený pozadím (přesah rectu)
+trim_std = 20.0          # okrajový sloupec/řádek pod touto std je kandidát na ořez
+trim_dark_max = 110.0    # ...ořízne se jen pokud je i tmavý (nad = světlá obloha, necháme)
+margin_px = 20           # ořezat navíc dovnitř (poškozené okraje, stíny)
+deskew = true            # automaticky srovnat nakřivo vložené fotky

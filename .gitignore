@@ -1,0 +1,6 @@
+raw/*
+output/*
+sample/*.tiff
+.venv/
+__pycache__/
+*.pyc
