@@ -49,10 +49,13 @@ nebo slije s pozadím) se využívá **struktura**: fotky jsou obdélníky oddě
    doplněk – pokryje tmavou texturovanou vodu i světlou hladkou oblohu. Úroveň
    pozadí se odhaduje z hladkých pixelů (`_estimate_bg`). Malý open despeckluje.
 2. **XY-cut** (`_xy_cut`, `_find_gap`): rekurzivně dělí plochu v místech, kde je
-   celý řádek/sloupec téměř výhradně pozadí (`gap_thresh`, výchozí 0.99).
-   Klíčový poznatek: **skutečná mezera mezi fotkami má bg-frakci ≈ 1.0**, kdežto
-   tmavý pás *uvnitř* fotky vždy obsahuje kousek textury a prahu nedosáhne →
-   fotka se nerozřízne. Každá výsledná buňka = jedna fotka.
+   celý řádek/sloupec téměř výhradně pozadí (`gap_thresh`, výchozí **0.997**).
+   Klíčový poznatek: **skutečná mezera mezi fotkami je RYZÍ papír — bg-frakce
+   dosáhne 1.0** souvisle přes stovky řádků, kdežto tmavý hladký pruh *uvnitř*
+   fotky (stěna, horizont, strop) vrcholí kolem ~0.996 a 0.997 nikdy nepřekročí
+   → fotka se nerozřízne. Mezi 0.996 a 1.0 je široké prázdné pásmo, takže práh
+   není křehký. (Měřeno: vnitřní pruh max 0.9959, mezery 1.0000.) Každá výsledná
+   buňka = jedna fotka.
 3. Buňka se těsně ořízne (`_trim_box` – krajní linie z ≥`edge_bg` pozadí pryč,
    ignoruje ojedinělé tečky), pak `minAreaRect` přes **všechny** popředí body
    buňky (`_cell_rect` – ne po konturách, aby fotku rozdělenou vnitřním pásem

@@ -36,7 +36,7 @@ class DetectConfig:
     std_thresh: float = 15.0
     dark_tol: float = 40.0
     open_kernel: int = 15
-    gap_thresh: float = 0.99
+    gap_thresh: float = 0.997
     min_gap: int = 40
     min_split_dim: int = 500
     edge_bg: float = 0.9

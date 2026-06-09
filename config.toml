@@ -24,7 +24,7 @@ std_window = 25          # okno pro lokální směrodatnou odchylku (px)
 std_thresh = 15.0        # práh std: pod = hladké, nad = textura
 dark_tol = 40.0          # pozadí = jas pod (úroveň pozadí + dark_tol) A hladké
 open_kernel = 15         # despeckle – odstraní izolovaný šum/tečky pozadí (px)
-gap_thresh = 0.99        # mezera mezi fotkami = řádek/sloupec z ≥99 % pozadí
+gap_thresh = 0.997       # mezera = jen RYZÍ papír (≥99,7 % pozadí); vnitřní tmavý pruh fotky max ~0,996
 min_gap = 40             # minimální tloušťka mezery, aby se v ní řezalo (px)
 min_split_dim = 500      # menší regiony už se dál nedělí (px)
 edge_bg = 0.9            # při těsném ořezu se krajní linie z ≥90 % pozadí odřízne
